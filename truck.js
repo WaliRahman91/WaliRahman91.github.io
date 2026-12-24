@@ -261,6 +261,6 @@ function frameLoop(t){requestAnimationFrame(frameLoop);const dt=Math.min(.05,(t-
  if(calm&&!core&&dirty--<0&&!T.flash)return;
  const a=(now.a+spin+(calm||mobile?0:mx*5))*Math.PI/180,far2=now.r*(mobile?Math.max(1,1.18/cam.aspect*1.05):Math.max(1,1.62/cam.aspect));
  cam.position.set(now.tx+Math.cos(a)*far2,now.y,Math.sin(a)*far2);cam.lookAt(now.tx,now.ty,0);
- if(mobile)cam.clearViewOffset();else cam.setViewOffset(w,h,-w*now.s,T.view==='hero'?-h*.07:0,w,h);cam.updateProjectionMatrix();R.render(S,cam)}
+ if(mobile)cam.clearViewOffset();else cam.setViewOffset(w,h,-w*now.s,T.view==='hero'?-h*.04:0,w,h);cam.updateProjectionMatrix();R.render(S,cam)}
 requestAnimationFrame(frameLoop);
 })();
