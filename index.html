@@ -46,8 +46,13 @@ h1 span{display:inline-block}.hop span{animation:hop .75s cubic-bezier(.3,0,.4,1
 @keyframes hop{0%,100%{transform:none}18%{transform:scale(1.06,.88) translateY(4%)}45%{transform:translateY(-13%) rotate(-3deg) scale(.97,1.05)}72%{transform:scale(1.04,.94) translateY(2%)}88%{transform:translateY(-2%)}}
 .grab,.grab *{cursor:grabbing!important;user-select:none}
 .top div{position:absolute;z-index:2;right:max(4vw,16px);bottom:4vh}
-/* on wide screens the introduction is painted on the road; this copy is for screen readers */
-@media(min-width:821px){:root:not(.no3d) .top div p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:root:not(.no3d) [data-v=hero]{cursor:grab}.no3d .top div{left:0;right:0;bottom:0;background:var(--wht);padding:16px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:32px}.no3d .top div p{max-width:78ch}}.tip{font-size:16px}
+/* wide screens: the opening stays pinned for one extra screen of scrolling. The card fades, then the words return painted on the road */
+@media(min-width:821px){
+ :root:not(.no3d) .top{height:200vh;height:200svh;cursor:grab}:root:not(.no3d) h1{position:sticky;top:6vh;margin-left:2.5vw;height:94vh;height:94svh}
+ :root:not(.no3d) .top div{position:static}:root:not(.no3d) .tip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ :root:not(.no3d) #intro{position:fixed;z-index:2;left:max(4vw,16px);bottom:4vh;width:min(400px,40vw);background:var(--wht);color:#1b1140;padding:22px 24px 20px}
+ :root:not(.no3d) .top .horn{position:fixed;z-index:2;right:max(4vw,16px);bottom:4vh}:root[data-view]:not([data-view=hero]) .top .horn{visibility:hidden}
+ .no3d .top div{left:0;right:0;bottom:0;background:var(--wht);padding:16px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:32px}.no3d .top div p{max-width:78ch}}
 #board{position:fixed;z-index:1;inset:0 54vw 0 0;background:var(--bg);transform:translateX(-101%);transition:transform .7s cubic-bezier(.5,0,.1,1)}:root[data-view]:not([data-view=hero]) #board{transform:none}
 section{position:relative;z-index:2;padding:0 max(4vw,16px)}
 .col{width:min(39vw,560px)}
@@ -58,7 +63,7 @@ section{position:relative;z-index:2;padding:0 max(4vw,16px)}
 <nav aria-label="Main"><a href="#projects">Projects</a><a href="#controller">Drive it</a><a href="#contact">Contact</a><button id="park" aria-pressed="false">Park the truck</button></nav>
 <main>
 <header class="top" data-v="hero"><h1 aria-label="Wali"><span aria-hidden="true">W</span><span aria-hidden="true">a</span><span aria-hidden="true">l</span><span aria-hidden="true">i</span></h1>
-<div><p>I study computer science at UIT in Karachi. I build web apps and AI tools that run on my own PC, and I want to do research in computer architecture.</p>
+<div><p id="intro">I study computer science at UIT in Karachi. I build web apps and AI tools that run on my own PC, and I want to do research in computer architecture.</p>
 <button class="horn">Blow the horn</button><p class="tip">Drag the truck to turn it around.</p></div></header>
 
 <section class="about" id="about" data-v="about"><div class="col"><h2>I want to know what happens under the hood</h2>
@@ -204,6 +209,6 @@ let ac;function horn(){try{ac=ac||new(window.AudioContext||webkitAudioContext)()
 document.querySelectorAll('.horn').forEach(b=>b.onclick=horn);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="truck.js?v=4"></script>
+<script src="truck.js?v=5"></script>
 </body>
 </html>
