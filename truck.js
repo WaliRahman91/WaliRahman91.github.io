@@ -1,5 +1,8 @@
 /* The truck. Every surface is painted on a 2D canvas and wrapped onto simple solids. */
-if(window.THREE)(async()=>{
+// without 3D support, show a picture of the truck instead
+function still(){const i=new Image();i.id='stage';i.alt='A brightly painted Pakistani truck on a street in Karachi';i.src='truck-still.webp';document.getElementById('stage').replaceWith(i);document.documentElement.classList.add('no3d')}
+if(!window.THREE)still();
+else (async()=>{
 const P={red:'#d6202b',deep:'#8c0f25',yel:'#ffc21a',grn:'#0a8f52',blu:'#1c3fb0',pnk:'#ff5fa2',wht:'#fffaf0',ink:'#1b1140',sky:'#2ec4c4',org:'#ff7a1a'};
 const VIEWS={ // a: angle round the truck in degrees (0 = front, 90 = side, 180 = back), r: distance, y: camera height, t: look-at x,y, s: shift to the right
  hero:{sky:['#38a9d6','#d9f0ee'],sun:['#fff4dc',2.4],amb:.95,bg:'#2ec4c4',ink:P.ink,a:52,r:17.5,y:2.8,t:[.6,2.75],s:.165},
@@ -52,7 +55,7 @@ const sunburst=(g)=>{for(let i=0;i<24;i++)leaf(g,512,512,500,56,i/24*TAU,i%2?P.y
 const emblem=(g,p)=>{dot(g,256,256,256,P.ink);dot(g,256,256,248,P.yel);for(let i=0;i<48;i++)dot(g,256+Math.cos(i/48*TAU+p*.3)*234,256+Math.sin(i/48*TAU+p*.3)*234,6,P.red);dot(g,256,256,221,P.ink);dot(g,256,256,213,P.wht);g.save();g.beginPath();g.arc(256,256,213,0,TAU);g.clip();g.translate(256,256);g.scale(1.86,1.86);MOTIF[T.motif](g,p);g.restore()};
 const W=innerWidth;
 const canvas=document.getElementById('stage');
-try{R=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true})}catch(e){canvas.remove();return}
+try{R=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true})}catch(e){still();return}
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const side=tex(2048,946,(g,w,h)=>{g.fillStyle=P.red;g.fillRect(0,0,w,h);
  g.fillStyle=P.grn;g.fillRect(0,0,w,104);arches(g,0,8,w,84,26,[P.yel,P.red,P.wht,P.pnk]);g.fillStyle=P.ink;g.fillRect(0,0,w,10);g.fillRect(0,100,w,8);g.fillStyle=P.yel;g.fillRect(0,108,w,8);
