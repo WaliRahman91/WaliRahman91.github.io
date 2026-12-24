@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wali, computer science student in Karachi</title>
+<meta name="description" content="Wali studies computer science at UIT in Karachi. His projects, painted on a 3D truck you can drive with RISC-V assembly.">
+<meta property="og:title" content="Wali, computer science student in Karachi">
+<meta property="og:description" content="My projects, painted on a truck you can drive with RISC-V assembly.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Gulzar&family=Shrikhand&display=swap">
+<style>
+/* Plan: colours are enamel truck paint, one flat field per section. Shrikhand is the sign-painter, Anek Latin does the talking.
+   The truck is the only spectacle; everything beside it stays plain. */
+:root{color-scheme:light;--bg:#2ec4c4;--ink:#1b1140;--red:#d6202b;--yel:#ffc21a;--wht:#fffaf0}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:linear-gradient(var(--sky,#38a9d6),var(--hor,#d9f0ee) 62%) fixed;color:var(--ink);font:400 18px/1.5 "Anek Latin",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,60px)}p{margin:0;max-width:44ch}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}a:hover{text-decoration-thickness:4px}
+button{font:700 17px/1 "Anek Latin",Verdana,sans-serif;color:var(--wht);background:var(--red);border:0;min-height:48px;padding:4px 20px 0;cursor:pointer}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}button:focus-visible{outline-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+nav{position:fixed;z-index:4;top:0;right:0;left:0;display:flex;flex-wrap:wrap;gap:4px 26px;justify-content:flex-end;align-items:center;padding:10px max(4vw,16px);font-weight:600}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+nav button{background:none;color:inherit;font-weight:600;font-size:18px;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+main{position:relative}
+.top{height:100vh;height:100svh;position:relative}
+h1{position:absolute;z-index:0;left:2.5vw;top:7vh;font-size:min(28vw,54vh);line-height:.95;color:var(--wht)}
+h1 span{display:inline-block}.hop span{animation:hop .75s cubic-bezier(.3,0,.4,1)}.hop span:nth-child(2){animation-delay:.07s}.hop span:nth-child(3){animation-delay:.14s}.hop span:nth-child(4){animation-delay:.21s}
+@keyframes hop{0%,100%{transform:none}18%{transform:scale(1.06,.88) translateY(4%)}45%{transform:translateY(-13%) rotate(-3deg) scale(.97,1.05)}72%{transform:scale(1.04,.94) translateY(2%)}88%{transform:translateY(-2%)}}
+.grab,.grab *{cursor:grabbing!important;user-select:none}
+.top div{position:absolute;z-index:2;left:max(4vw,16px);bottom:4vh;width:min(390px,90vw);background:var(--wht);color:#1b1140;padding:22px 24px 18px}.top button{margin-top:18px}.tip{margin-top:12px;font-size:16px}
+#board{position:fixed;z-index:1;inset:0 54vw 0 0;background:var(--bg);transform:translateX(-101%);transition:transform .7s cubic-bezier(.5,0,.1,1)}:root[data-view]:not([data-view=hero]) #board{transform:none}
+section{position:relative;z-index:2;padding:0 max(4vw,16px)}
+.col{width:min(39vw,560px)}
+.about{min-height:120vh;display:flex;align-items:center}.about p{margin-top:20px}
+</style>
+<canvas id="stage" role="img" aria-label="A brightly painted Pakistani truck driving along a road in Karachi"></canvas>
+<div id="board"></div>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#controller">Drive it</a><a href="#contact">Contact</a><button id="park" aria-pressed="false">Park the truck</button></nav>
+<main>
+<header class="top" data-v="hero"><h1 aria-label="Wali"><span aria-hidden="true">W</span><span aria-hidden="true">a</span><span aria-hidden="true">l</span><span aria-hidden="true">i</span></h1>
+<div><p>I study computer science at UIT in Karachi. I build web apps and AI tools that run on my own PC, and I want to do research in computer architecture.</p>
+<button class="horn">Blow the horn</button><p class="tip">Drag the truck to turn it around.</p></div></header>
+
+<section class="about" id="about" data-v="about"><div class="col"><h2>I want to know what happens under the hood</h2>
+<p>Most of what I build is software. What I keep reading about is the machine below it: how RISC-V keeps an instruction set small, why Amdahl's Law makes the next core worth less than the last, and how one speck of dust decides which chips on a wafer survive.</p>
+<p>I work in Java, Python and JavaScript, mostly with Spring Boot, Flask, Express and React, and Oracle SQL underneath.</p></div></section>
+
+<style>
+#projects{padding-block:12vh}
+article{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+#projects h2{font-size:22px;font-family:inherit;font-weight:700}
+h3{font-size:clamp(38px,5vw,72px)}article p+p{font-weight:600}
+</style>
+<section id="projects" data-v="projects"><div class="col" id="list"><h2>Seven things I've built, painted on the side</h2>
+<article data-m="film"><h3>CutCraft</h3><p>Turns long videos into short clips by itself. Whisper listens, Ollama picks the moments, FFmpeg cuts. I'm still improving how good the clips are, and testing the work split across two machines.</p><p>In progress. Whisper, FFmpeg, Ollama</p></article>
+<article data-m="eye"><h3>Jarvis</h3><p>An assistant that controls my PC and never leaves it. The model runs locally, and it can only do what is on a whitelist I wrote in Python.</p><p>In progress. Python, Qwen2.5 7B, Ollama</p></article>
+<article data-m="heart"><h3>Healthcare system</h3><p>A hospital admin app that uses two databases for what each does best: PostgreSQL for patients, appointments and invoices, MongoDB for records, prescriptions and lab reports. Every patient in it is fictional.</p><p><a href="https://github.com/WaliRahman91/healthcare-system">Read the code</a>. FastAPI, React</p></article>
+<article data-m="chart"><h3>Wikipedia traffic</h3><p>Four questions about the daily views of nine Wikipedia articles, answered with count models, time series and a forecasting comparison.</p><p><a href="https://github.com/WaliRahman91/wiki">Read the analysis</a>. Python, statistics</p></article>
+<article data-m="bat"><h3>PSL 2026</h3><p>Pick two teams, the toss and a venue, and it estimates who wins. It also projects an innings score and tracks the form of 37 players.</p><p><a href="https://github.com/WaliRahman91/AI-EDA-PSL-">Read the code</a>. Flask, XGBoost</p></article>
+<article data-m="disk"><h3>Disk simulator</h3><p>Watch 12 hard drive scheduling algorithms and 4 SSD ones handle the same queue, and see how far the disk head has to travel for each.</p><p><a href="https://github.com/WaliRahman91/SSD-And-HDD-Simulator">Read the code</a>. React, Express</p></article>
+<article data-m="chat"><h3>A tax office on WhatsApp</h3><p>Client work for a consultancy in Karachi: a chatbot that answers first and hands over to a person when it should. I also work on their landing page and social accounts.</p><p>In progress. n8n, WhatsApp Cloud API</p></article>
+</div></section>
+
+<style>
+#controller{min-height:130vh;display:flex;align-items:center}
+#controller .col{width:min(40vw,630px)}#controller p{margin:16px 0}
+.presets{display:flex;flex-wrap:wrap;gap:4px 22px}.presets button,#stop{background:none;padding:0;color:inherit;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
+.presets button[aria-pressed=true]{color:var(--yel);text-decoration-thickness:4px}
+.ed{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.ed i{position:absolute;left:0;right:0;top:14px;height:24px;background:var(--red);display:none}
+textarea{position:relative;display:block;width:100%;height:292px;resize:vertical;background:none;border:0;color:inherit;font:16px/24px Consolas,Menlo,monospace;padding:14px 18px;white-space:pre;outline-offset:-3px}
+.run{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:14px}.run label{display:flex;gap:10px;align-items:center}input[type=range]{accent-color:var(--yel);width:130px;height:44px}
+#out{min-height:3em;font-variant-numeric:tabular-nums;max-width:none!important}#out code{font:16px/1.5 Consolas,Menlo,monospace}
+</style>
+<section id="controller" data-v="lab"><div class="col"><h2>This truck runs on RISC-V</h2>
+<p>There's a small RISC-V emulator in this page. It turns your assembly into real 32-bit instructions and executes them one at a time. Three memory addresses are wired to the truck.</p>
+<p><code>0x400</code> speed, 0 to 100<br><code>0x404</code> lights, 0 or 1<br><code>0x408</code> suspension, 0 to 100</p>
+<div class="presets" id="presets"></div>
+<div class="ed"><i id="cur"></i><textarea id="src" aria-label="RISC-V assembly program" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+<div class="run"><button id="run">Run program</button><button id="stop">Stop</button><label for="hz">Clock <input id="hz" type="range" min="2" max="120" value="30"> <span id="hzv">30 Hz</span></label></div>
+<p id="out" aria-live="off"></p></div></section>
+
+<style>
+#contact{min-height:100vh;display:flex;align-items:center}
+#contact h2{font-size:clamp(44px,6vw,88px)}#contact p{margin:20px 0}
+.gh{font-size:clamp(20px,2.2vw,28px);font-weight:700}
+@media(max-width:820px){
+ body{font-size:17px}#stage{height:46vh;height:46svh;pointer-events:auto;touch-action:pan-y;z-index:3;background:linear-gradient(var(--sky,#38a9d6),var(--hor,#d9f0ee) 70%)}#board{display:none}body{background:var(--bg)}
+ nav{justify-content:space-between;gap:0 12px;font-size:16px;padding-block:2px}nav button{font-size:16px}
+ main{padding-top:46vh;padding-top:46svh}.top{height:auto;min-height:54svh;padding:10px 16px 40px}
+ h1,.top div{position:static;background:none;padding:0;color:inherit}h1{color:var(--wht)!important;font-size:33vw;margin-bottom:16px}
+ .col,#controller .col{width:100%;padding-right:0}.about{min-height:80vh;align-items:flex-start}article{min-height:62vh}#contact{min-height:60vh}
+ html{scroll-padding-top:48svh}textarea{height:266px}
+}
+</style>
+<section id="contact" data-v="back"><div class="col"><h2>Horn do, rasta lo</h2>
+<p>It's painted on the back of a great many trucks in Pakistan: sound your horn and I'll make way. If you work on computer architecture, or you have something that needs building, sound yours.</p>
+<p class="gh"><a href="https://github.com/WaliRahman91">github.com/WaliRahman91</a></p>
+<button class="horn">Blow the horn</button></div></section>
+</main>
+
+<script>
+/* ---------- RISC-V: assembler and CPU (a subset of RV32I) ---------- */
+const RV=(()=>{
+const names='zero ra sp gp tp t0 t1 t2 s0 s1 a0 a1 a2 a3 a4 a5 a6 a7 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 t3 t4 t5 t6'.split(' ');
+const R={add:[0,0],sub:[0,32],sll:[1,0],slt:[2,0],sltu:[3,0],xor:[4,0],srl:[5,0],sra:[5,32],or:[6,0],and:[7,0]};
+const I={addi:0,slti:2,sltiu:3,xori:4,ori:6,andi:7},S={slli:[1,0],srli:[5,0],srai:[5,32]},B={beq:0,bne:1,blt:4,bge:5,bltu:6,bgeu:7};
+function assemble(text){
+ const labels={},rows=[],words=[],lines=[];
+ text.split('\n').forEach((raw,n)=>{let s=raw.replace(/#.*/,'').trim(),m;
+  while(m=s.match(/^([A-Za-z_]\w*):\s*/)){labels[m[1]]=rows.length*4;s=s.slice(m[0].length)}
+  if(s){const[op,...rest]=s.split(/\s+/);rows.push({op:op.toLowerCase(),a:rest.join(' ').split(',').map(x=>x.trim()).filter(Boolean),n})}});
+ rows.forEach((r,i)=>{
+  const bad=t=>{const e=new Error(`Line ${r.n+1}: ${t}`);e.line=r.n;throw e};
+  const reg=x=>{let k=names.indexOf(x);if(x==='fp')k=8;const m=/^x(\d+)$/.exec(x||'');if(m)k=+m[1];if(k<0||k>31)bad(`"${x||''}" is not a register`);return k};
+  const num=(x,lo=-2048,hi=2047)=>{const v=Number((x||'').replace(/^-/,''))*(/^-/.test(x)?-1:1);if(!x||!Number.isInteger(v))bad(`"${x||''}" is not a whole number`);if(v<lo||v>hi)bad(`${x} is out of range (${lo} to ${hi})`);return v};
+  const off=x=>{if(!(x in labels))bad(`there is no label called "${x||''}"`);return labels[x]-i*4};
+  const mem=x=>{const m=/^(-?\w*)\((\w+)\)$/.exec((x||'').replace(/\s/g,''));if(!m)bad('write addresses like 0(t0)');return[num(m[1]||'0'),reg(m[2])]};
+  const iT=(o,f,rd,rs,im)=>(im&0xfff)<<20|rs<<15|f<<12|rd<<7|o;
+  const bT=(f,a,b,o)=>{if(o<-4096||o>4094)bad('that label is too far away');return(o>>12&1)<<31|(o>>5&63)<<25|b<<20|a<<15|f<<12|(o>>1&15)<<8|(o>>11&1)<<7|0x63};
+  const jT=(rd,o)=>(o>>20&1)<<31|(o>>1&1023)<<21|(o>>11&1)<<20|(o>>12&255)<<12|rd<<7|0x6f;
+  const{op,a}=r;let w;
+  if(op in R)w=R[op][1]<<25|reg(a[2])<<20|reg(a[1])<<15|R[op][0]<<12|reg(a[0])<<7|0x33;
+  else if(op in I)w=iT(0x13,I[op],reg(a[0]),reg(a[1]),num(a[2]));
+  else if(op in S)w=iT(0x13,S[op][0],reg(a[0]),reg(a[1]),S[op][1]<<5|num(a[2],0,31));
+  else if(op in B)w=bT(B[op],reg(a[0]),reg(a[1]),off(a[2]));
+  else switch(op){
+   case'li':w=iT(0x13,0,reg(a[0]),0,num(a[1]));break;case'mv':w=iT(0x13,0,reg(a[0]),reg(a[1]),0);break;case'nop':w=0x13;break;
+   case'beqz':w=bT(0,reg(a[0]),0,off(a[1]));break;case'bnez':w=bT(1,reg(a[0]),0,off(a[1]));break;
+   case'j':w=jT(0,off(a[0]));break;case'jal':w=a.length>1?jT(reg(a[0]),off(a[1])):jT(1,off(a[0]));break;case'ret':w=iT(0x67,0,0,1,0);break;
+   case'lui':w=num(a[1],0,1048575)<<12|reg(a[0])<<7|0x37;break;
+   case'lw':{const[o,b]=mem(a[1]);w=iT(3,2,reg(a[0]),b,o);break}
+   case'sw':{const[o,b]=mem(a[1]);w=(o>>5&127)<<25|reg(a[0])<<20|b<<15|2<<12|(o&31)<<7|0x23;break}
+   default:bad(`this emulator doesn't know "${op}"`)}
+  words.push(w>>>0);lines.push(r.n)});
+ if(!words.length)throw new Error('The program is empty. Pick one above or write your own.');
+ return{words,lines}}
+function cpu(p,store){const x=new Int32Array(32),ram=new Int32Array(512);let pc=0;
+ return{x,get pc(){return pc},step(){
+  const w=p.words[pc>>2];if(w===undefined)return false;
+  const o=w&127,rd=w>>>7&31,f=w>>>12&7,a=x[w>>>15&31],b=x[w>>>20&31],im=(w|0)>>20,hi=w>>>30&1;let n=pc+4,v;
+  const alu=(q,r)=>{const s=q&31;return[o===0x33&&hi?a-q:a+q,a<<s,+(a<q),+(a>>>0<q>>>0),a^q,hi?a>>s:a>>>s,a|q,a&q][r]};
+  const at=ad=>{if(ad<0||ad>2044||ad&3)throw new Error(`Memory stops at 0x7fc and goes in steps of 4, but the program used ${ad}.`);return ad>>2};
+  if(o===0x33)v=alu(b,f);else if(o===0x13)v=alu(im,f);else if(o===0x37)v=w&0xfffff000;else if(o===3)v=ram[at(a+im)];
+  else if(o===0x23){const ad=a+((w|0)>>25<<5|w>>>7&31);ram[at(ad)]=b;store(ad,b)}
+  else if(o===0x63){const c=[a===b,a!==b,,,a<b,a>=b,a>>>0<b>>>0,a>>>0>=b>>>0][f];if(c)n=pc+((w|0)>>31<<12|(w>>>7&1)<<11|(w>>>25&63)<<5|(w>>>8&15)<<1)}
+  else if(o===0x6f){v=n;n=pc+((w|0)>>31<<20|(w>>>12&255)<<12|(w>>>20&1)<<11|(w>>>21&1023)<<1)}
+  else if(o===0x67){v=n;n=a+im&~1}
+  if(v!==undefined&&rd)x[rd]=v;pc=n;return w}}}
+return{assemble,cpu,names}})();
+
+/* ---------- Truck state shared by everything ---------- */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T={speed:45,lights:0,ride:30,parked:calm,hop:0,flash:0,motif:'film',view:'hero'};
+const PROGS={
+'Pull away and stop':`  li   t0, 0x400     # speed address\n  li   t2, 100\ngo:\n  addi t1, t1, 5\n  sw   t1, 0(t0)\n  blt  t1, t2, go\nslow:\n  addi t1, t1, -5\n  sw   t1, 0(t0)\n  bnez t1, slow\n  j    go`,
+'Flash the lights':`  li   t0, 0x400\n  li   t1, 25\n  sw   t1, 0(t0)     # drive slowly\nflip:\n  xori t2, t2, 1\n  sw   t2, 4(t0)     # lights\n  li   t3, 5\nwait:\n  addi t3, t3, -1\n  bnez t3, wait\n  j    flip`,
+'Bounce':`  li   t0, 0x400\n  li   t1, 100\nbounce:\n  sw   t1, 8(t0)     # suspension up\n  sw   t1, 4(t0)\n  li   t3, 4\nup:\n  addi t3, t3, -1\n  bnez t3, up\n  sw   zero, 8(t0)   # and down\n  sw   zero, 4(t0)\n  li   t3, 4\ndown:\n  addi t3, t3, -1\n  bnez t3, down\n  j    bounce`};
+let core=null,prog=null,acc=0;
+const say=t=>{$('out').textContent=t};
+function load(){ $('cur').style.display='none';
+ try{prog=RV.assemble($('src').value);core=RV.cpu(prog,(ad,v)=>{const c=Math.max(0,Math.min(100,v));if(ad===0x400)T.speed=c;if(ad===0x404)T.lights=v?1:0;if(ad===0x408)T.ride=c});T.speed=0;T.lights=0;T.ride=30;if(T.parked)park(false);say(`Assembled ${prog.words.length} instructions.`)}
+ catch(e){core=null;say(e.message);if(e.line!==undefined)mark(e.line)}}
+function mark(n){const c=$('cur');c.style.display='block';c.dataset.n=n;c.style.transform=`translateY(${n*24-$('src').scrollTop}px)`}
+function halt(m){core=null;$('cur').style.display='none';if(m)say(m)}
+function tick(dt){if(!core||T.parked)return;acc+=dt*+$('hz').value;let k=0;
+ while(acc>=1&&k++<8){acc--;const at=core.pc>>2;let w;try{w=core.step()}catch(e){return halt(e.message)}
+  if(w===false)return halt('The program reached its last line and stopped. The truck keeps the values it was given.');
+  mark(prog.lines[at]);const o=$('out');o.textContent='';const c=document.createElement('code');c.textContent='0x'+w.toString(16).padStart(8,'0');
+  o.append('Executing ',c,' at address '+at*4,document.createElement('br'),['t0','t1','t2','t3'].map(r=>r+' = '+core.x[RV.names.indexOf(r)]).join(',  '))}}
+function pick(name,b){$('src').value=PROGS[name];$('src').scrollTop=0;document.querySelectorAll('#presets button').forEach(q=>q.setAttribute('aria-pressed',q===b))}
+Object.keys(PROGS).forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{pick(n,b);load()};$('presets').append(b);if(!i)pick(n,b)});
+$('run').onclick=load;$('stop').onclick=()=>{halt('Stopped.');T.speed=0;T.lights=0;T.ride=30};
+$('src').onscroll=()=>{if($('cur').style.display==='block')mark(+$('cur').dataset.n)};
+$('src').oninput=()=>{if(core)halt('Edited. Run the program to try it.');document.querySelectorAll('#presets button').forEach(q=>q.setAttribute('aria-pressed',false))};
+$('hz').oninput=()=>{$('hzv').textContent=$('hz').value+' Hz'};
+function park(p){T.parked=p;$('park').textContent=p?'Drive the truck':'Park the truck';$('park').setAttribute('aria-pressed',p)}
+$('park').onclick=()=>park(!T.parked);park(T.parked);
+
+/* pressure horn, synthesised */
+let ac;function horn(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const t0=ac.currentTime+.02,out=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;out.gain.value=.16;lp.connect(out).connect(ac.destination);
+ [[392,.13],[494,.13],[587,.13],[784,.26],[587,.13],[784,.5]].reduce((t,[f,d])=>{for(const m of[1,1.006,2.01]){const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*m*.94,t);o.frequency.linearRampToValueAtTime(f*m,t+.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(m>2?.25:.6,t+.02);g.gain.setValueAtTime(m>2?.25:.6,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(lp);o.start(t);o.stop(t+d+.02)}return t+d+.02},t0)}catch(e){}
+ T.flash=1.5;if(!calm){T.hop=1;const q=document.querySelector('h1');q.classList.remove('hop');void q.offsetWidth;q.classList.add('hop')}}
+document.querySelectorAll('.horn').forEach(b=>b.onclick=horn);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="truck.js"></script>
+</body>
+</html>
